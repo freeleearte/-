@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <title>마블 백과사전</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="wrap">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+            <defs>
+                <symbol id="hero" viewBox="0 0 100 110">
+                    <circle cx="62" cy="26" r="10" />
+                    <path d="M50 38L74 42L68 70L48 66Z" />
+                    <path d="M50 38C22 40 6 66 0 88C24 74 38 72 48 66Z" />
+                    <path d="M72 42L99 32L100 42L74 54Z" />
+                    <path d="M48 66L68 70L64 106L54 104Z" />
+                    <path d="M48 66L60 70L38 96L30 90Z" />
+                </symbol>
+            </defs>
+        </svg>
+        <header class="hero">
+            <svg class="sky" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
+                <path
+                    d="M0 60V38h18V22h14v16h12V10h16v28h10V30h20V18h12v20h14V4h14v34h12V26h22v12h10V14h16v24h14V28h20V8h14v30h12V24h22v14h12V16h14v22h16V30h18V60Z" />
+            </svg>
+            <svg class="fly l" viewBox="0 0 100 110" aria-hidden="true">
+                <use href="#hero" />
+            </svg>
+            <svg class="fly r" viewBox="0 0 100 110" aria-hidden="true">
+                <use href="#hero" />
+            </svg>
+            <span class="pow a">POW!</span><span class="pow b">BOOM!</span>
+            <h1>MARVEL</h1>
+            <h2>백과사전</h2>
+            <p>웹에서 확인된 정보만 알려 드려요. 모르면 모른다고 말합니다.</p>
+        </header>
+        <div class="gems" aria-hidden="true"><i style="background:#9b59ff;color:#9b59ff"></i><i
+                style="background:#2e9bff;color:#2e9bff"></i><i style="background:#ff3b3b;color:#ff3b3b"></i><i
+                style="background:#ff9a1f;color:#ff9a1f"></i><i style="background:#34d27b;color:#34d27b"></i><i
+                style="background:#ffd400;color:#ffd400"></i></div>
+        <nav role="tablist">
+            <button role="tab" id="t1" aria-selected="true">검색</button>
+            <button role="tab" id="t2" aria-selected="false">누가 이길까?</button>
+        </nav>
+
+        <section id="p1">
+            <form class="box" id="f1"><input id="q" placeholder="마블에 대해 무엇이든 물어보세요" autocomplete="off"
+                    aria-label="질문"><button class="go" id="b1">검색</button></form>
+            <div class="chips" id="chips"></div>
+            <div class="card" id="r1" hidden></div>
+        </section>
+
+        <section id="p2" hidden>
+            <div class="vsart" aria-hidden="true"><svg viewBox="0 0 100 110">
+                    <use href="#hero" />
+                </svg><b>VS</b><svg viewBox="0 0 100 110">
+                    <use href="#hero" />
+                </svg></div>
+            <p class="hint">두 캐릭터를 입력하면, 공식 설정과 작중 기록을 근거로 비교해 드려요.</p>
+            <form id="f2">
+                <div class="vs">
+                    <div class="f"><input id="a" placeholder="캐릭터 A (예: 토르)" aria-label="캐릭터 A"></div>
+                    <div class="x">VS</div>
+                    <div class="f"><input id="b" placeholder="캐릭터 B (예: 헐크)" aria-label="캐릭터 B"></div>
+                </div>
+                <div class="opt"><label for="u">기준</label>
+                    <select id="u">
+                        <option value="코믹스 원작">코믹스 원작</option>
+                        <option value="MCU 영화/드라마">MCU 영화/드라마</option>
+                        <option value="구분 없이">구분 없이</option>
+                    </select>
+                </div>
+                <button class="go vsgo" id="b2">대결 분석</button>
+            </form>
+            <div class="chips" id="vchips"></div>
+            <div class="card" id="r2" hidden></div>
+        </section>
+
+        <p class="note">AI가 웹 검색 결과를 바탕으로 답하며 틀릴 수 있어요. 중요한 내용은 출처 링크로 확인해 주세요.</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
